@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#c5e4fa">
+
+    <meta name="description"
+          content="Acompáñanos a celebrar el primer añito de Mateo Sebastián.">
+
+    <meta property="og:title"
+          content="Mi primer añito | Mateo Sebastián">
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:description"
+          content="Una celebración llena de magia, sonrisas y amor.">
+
+    <meta property="og:image"
+          content="assets/images/preview.jpg">
+
+    <meta property="og:image:alt"
+          content="Invitación al primer añito de Mateo Sebastián">
+
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title"
+          content="Mi primer añito | Mateo Sebastián">
+    <meta name="twitter:description"
+          content="Una celebración llena de magia, sonrisas y amor.">
+    <meta name="twitter:image"
+          content="assets/images/preview.jpg">
+
+    <title>Mateo Sebastián | Mi primer añito</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="invitation-container">
+
+    <!-- BRILLITOS EN TODA LA PANTALLA -->
+    <div id="sparkles" class="sparkles" aria-hidden="true"></div>
+    <div id="balloonField"
+         class="balloon-field"
+         aria-label="Globos sorpresa interactivos"></div>
+
+    <!-- MÚSICA DE FONDO -->
+    <audio id="backgroundMusic" loop preload="none">
+        <source src="assets/audio/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- PORTADA INICIAL -->
+    <section id="welcomeScreen" class="welcome-screen">
+
+        <div class="welcome-overlay"></div>
+
+        <div class="welcome-content">
+
+            <video id="welcomeVideo"
+                   class="welcome-video"
+                   autoplay
+                   controls
+                   playsinline
+                   preload="metadata"
+                   aria-label="Video de bienvenida de Mateo">
+                <source src="assets/videos/miki.mp4"
+                        type="video/mp4">
+            </video>
+            <button id="openInvitation" class="btn">
+                <span>✦</span>
+                Abrir invitación
+                <span>✦</span>
+            </button>
+
+            <p class="sound-hint">
+                ♫ Activa tu sonido para disfrutar la experiencia
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- VIDEO DE INTRODUCCIÓN -->
+    <section id="videoScreen" class="video-screen" hidden>
+
+        <video id="introVideo"
+               playsinline
+               preload="metadata"
+               poster="assets/images/bebe.png">
+
+            <source src="assets/videos/intro.mp4"
+                    type="video/mp4">
+
+        </video>
+
+        <button id="skipVideo" class="skip-button">
+            Continuar invitación ›
+        </button>
+
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main id="mainInvitation" hidden>
+
+        <!-- BOTÓN FLOTANTE DE MÚSICA -->
+        <button id="musicButton"
+                class="music-button"
+                aria-label="Activar o desactivar música"
+                aria-pressed="false">
+            ♫
+        </button>
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="cloud cloud-one"></div>
+            <div class="cloud cloud-two"></div>
+
+            <div class="hero-content">
+
+                <p class="eyebrow">MI PRIMER GRAN AVENTURA</p>
+
+                <div class="photo-frame">
+                    <img src="assets/images/img2.jpg"
+                         alt="Fotografía de Mateo"
+                         data-fallback>
+                </div>
+
+                <p class="script-text">Estoy cumpliendo</p>
+
+                <div class="birthday-number">1</div>
+
+                <p class="year-label">AÑITO</p>
+
+                <h1>Mateo Sebastián</h1>
+
+                <div class="ornament">✦ ─── ✦ ─── ✦</div>
+
+                <img class="celebration-image"
+                     src="assets/images/celebracion.png"
+                     alt="Celebración del primer año de Mateo"
+                     loading="lazy">
+
+            </div>
+
+        </section>
+
+        <!-- IMAGEN DECORATIVA -->
+        <section class="image-section itinerary-image reveal">
+
+            <img src="assets/images/bebe.png"
+                 alt="Decoración infantil"
+                 data-fallback
+                 loading="lazy">
+
+        </section>
+
+        <!-- IMAGEN DEL GRAN DÍA -->
+        <section class="image-section grand-day-image reveal">
+
+            <img src="assets/images/grandia.png"
+                 alt="Información del gran día de Mateo"
+                 loading="lazy">
+
+        </section>
+
+        <div class="image-separator" aria-hidden="true">
+            <span>✦</span>
+        </div>
+
+        <!-- CUENTA REGRESIVA -->
+        <section class="countdown-section reveal"
+                 aria-label="Cuenta regresiva para la celebración">
+
+            <div class="countdown" role="timer" aria-label="Tiempo restante">
+
+                <p class="countdown-title">¡Falta poquito!</p>
+
+                <div class="countdown-item">
+                    <strong id="days">00</strong>
+                    <span>Días</span>
+                </div>
+
+                <div class="countdown-item">
+                    <strong id="hours">00</strong>
+                    <span>Horas</span>
+                </div>
+
+                <div class="countdown-item">
+                    <strong id="minutes">00</strong>
+                    <span>Minutos</span>
+                </div>
+
+                <div class="countdown-item">
+                    <strong id="seconds">00</strong>
+                    <span>Segundos</span>
+                </div>
+
+            </div>
+
+            <p id="countdownMessage" class="sr-only" role="status"></p>
+
+        </section>
+
+        <!-- CARRUSEL DE FOTOGRAFÍAS -->
+        <section class="section gallery-section reveal">
+
+            <p class="eyebrow">PEQUEÑOS GRANDES MOMENTOS</p>
+
+            <h2>Mi primer año</h2>
+
+            <p class="description">
+                365 días llenos de amor y felicidad.
+            </p>
+
+            <div id="carousel" class="carousel">
+
+                <div id="carouselTrack" class="carousel-track">
+
+                    <div class="slide">
+                        <img src="assets/images/bebe.png"
+                             alt="Mi primera fotografía"
+                             data-fallback loading="lazy">
+                    </div>
+
+                    <div class="slide">
+                        <img src="assets/images/img2.jpg"
+                             alt="Mis primeras sonrisas"
+                             data-fallback loading="lazy">
+                    </div>
+
+                    <div class="slide">
+                        <img src="assets/images/img3.jpg"
+                             alt="Mis aventuras"
+                             data-fallback loading="lazy">
+                    </div>
+
+                    <div class="slide">
+                        <img src="assets/images/img4.jpg"
+                             alt="Mis momentos especiales"
+                             data-fallback loading="lazy">
+                    </div>
+
+                </div>
+
+                <button id="prevSlide"
+                        class="carousel-arrow prev"
+                        aria-label="Fotografía anterior">
+                    ‹
+                </button>
+
+                <button id="nextSlide"
+                        class="carousel-arrow next"
+                        aria-label="Siguiente fotografía">
+                    ›
+                </button>
+
+            </div>
+
+            <div id="carouselDots" class="carousel-dots"></div>
+
+        </section>
+
+        <!-- UBICACIÓN -->
+        <section class="location-section reveal"
+                 aria-label="Ubicación de la celebración">
+
+            <div class="location-card">
+
+                <div class="map-container">
+
+                    <iframe
+                        title="Mapa de ubicación"
+                        src="https://maps.google.com/maps?q=Merida,Yucatan,Mexico&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                        loading="lazy"
+                        allowfullscreen
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+
+                </div>
+
+                <a class="btn"
+                   href="https://www.google.com/maps/search/?api=1&query=Merida+Yucatan+Mexico"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    ⌖ Cómo llegar
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- IMAGEN DEL ITINERARIO -->
+        <section class="image-section reveal">
+
+            <img src="assets/images/momentos.png"
+                 alt="Un día inolvidable: momentos mágicos de la celebración"
+                 loading="lazy">
+
+        </section>
+
+        <!-- CÓDIGO DE VESTIMENTA -->
+        <section class="section blue-section reveal">
+
+            <div class="section-icon">♔</div>
+
+            <p class="eyebrow">DRESS CODE</p>
+
+            <h2>Viste de magia</h2>
+
+            <p class="description">
+                Si lo deseas, acompáñanos con
+                prendas en tonos pastel.
+            </p>
+
+            <div class="dress-colors">
+
+                <span style="--dress-color:#b4d9f3"></span>
+                <span style="--dress-color:#e1effa"></span>
+                <span style="--dress-color:#fff0d8"></span>
+                <span style="--dress-color:#ffffff"></span>
+                <span style="--dress-color:#e6ca8b"></span>
+
+            </div>
+
+            <p>Azul bebé, blanco y beige.</p>
+
+        </section>
+
+        <!-- REGALOS -->
+        <section class="section reveal">
+
+            <div class="section-icon">🎁</div>
+
+            <h2>Un pequeño detalle</h2>
+
+            <p class="description">
+                Tu presencia es el mejor regalo.
+                Lo más importante es compartir
+                este momento tan especial contigo.
+            </p>
+
+        </section>
+
+        <!-- SEGUNDA IMAGEN DECORATIVA -->
+        <section class="image-section reveal">
+
+            <img src="assets/images/bebe.png"
+                 alt="Un mundo de magia"
+                 data-fallback
+                 loading="lazy">
+
+        </section>
+
+        <!-- CONFIRMACIÓN DE ASISTENCIA -->
+        <section class="section rsvp-section reveal">
+
+            <div class="section-icon">♡</div>
+
+            <p class="eyebrow">SERÁ UN GUSTO VERTE</p>
+
+            <h2>Confirma tu asistencia</h2>
+
+            <p class="description">
+                Ayúdanos a preparar todo para
+                recibirte con mucho cariño.
+            </p>
+
+            <form id="rsvpForm" class="rsvp-form">
+
+                <label for="guestName">Tu nombre</label>
+
+                <input id="guestName"
+                       type="text"
+                       placeholder="Escribe tu nombre"
+                       autocomplete="name"
+                       required>
+
+                <label for="attendance">¿Podrás acompañarnos?</label>
+
+                <select id="attendance" required>
+                    <option value="yes">Sí, ahí estaré</option>
+                    <option value="no">No podré asistir</option>
+                </select>
+
+                <div id="guestCountGroup">
+
+                    <label for="guestCount">Número de asistentes</label>
+
+                    <select id="guestCount">
+                        <option value="1">1 persona</option>
+                        <option value="2">2 personas</option>
+                        <option value="3">3 personas</option>
+                        <option value="4">4 personas</option>
+                        <option value="5">5 personas</option>
+                    </select>
+
+                </div>
+
+                <button type="submit" class="btn btn-gold">
+                    Confirmar por WhatsApp
+                </button>
+
+                <p id="rsvpMessage"
+                   class="demo-note"
+                   role="status"></p>
+
+            </form>
+
+        </section>
+
+        <!-- DESPEDIDA -->
+        <section class="section farewell-section reveal">
+
+            <div class="ornament">✦ ─── ✦ ─── ✦</div>
+
+            <h2>¡Te espero!</h2>
+
+            <div class="birthday-number">1</div>
+
+            <p class="script-text">Con mucho cariño</p>
+
+            <h2>Mateo Sebastián</h2>
+
+            <p>21.02.2027</p>
+
+        </section>
+
+        <!-- TU MARCA -->
+        <footer class="brand-footer">
+
+            <p class="eyebrow">DISEÑADO CON AMOR</p>
+
+            <img class="brand-logo"
+                 src="assets/images/bebe.png"
+                 alt="Logotipo de la marca"
+                 data-fallback>
+
+            <!-- SUSTITUIR POR TU MARCA DEFINITIVA -->
+            <h3>Invitaciones Digitales LAC</h3>
+
+            <p>
+                Convertimos tus momentos especiales
+                en recuerdos inolvidables.
+            </p>
+
+            <button id="contactButton" class="btn brand-button">
+                Quiero mi invitación digital
+            </button>
+
+            <p class="copyright">
+                © 2027 · Todos los derechos reservados.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
