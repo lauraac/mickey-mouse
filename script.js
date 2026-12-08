@@ -80,13 +80,7 @@ function updateWelcomeSoundButton() {
         : "♫ Toca aquí para activar el sonido";
 }
 
-$("welcomeSoundButton").addEventListener("click", async () => {
-    if (!welcomeVideo.muted) {
-        welcomeVideo.muted = true;
-        updateWelcomeSoundButton();
-        return;
-    }
-
+async function enableWelcomeSound() {
     welcomeVideo.volume = CONFIG.videoVolume;
     welcomeVideo.muted = false;
 
@@ -98,6 +92,24 @@ $("welcomeSoundButton").addEventListener("click", async () => {
         updateWelcomeSoundButton();
         console.info("No fue posible activar el sonido del video.");
     }
+}
+
+welcomeScreen.addEventListener("pointerdown", (event) => {
+    if (event.target.closest("#welcomeSoundButton") || !welcomeVideo.muted) {
+        return;
+    }
+
+    enableWelcomeSound();
+}, { passive: true });
+
+$("welcomeSoundButton").addEventListener("click", async () => {
+    if (!welcomeVideo.muted) {
+        welcomeVideo.muted = true;
+        updateWelcomeSoundButton();
+        return;
+    }
+
+    await enableWelcomeSound();
 });
 
 /* =====================================
