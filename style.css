@@ -295,9 +295,28 @@ h3 {
 }
 
 .sound-hint {
+    display: block;
+    margin: 14px auto 0;
+    padding: 8px 14px;
+    border: 1px solid #ffffffb3;
+    border-radius: 999px;
+    background: #ffffffa6;
+    font: inherit;
     font-size: 11px;
-    margin-top: 14px;
     color: #657e95;
+    cursor: pointer;
+    transition: background 180ms ease, transform 180ms ease;
+}
+
+.sound-hint:hover,
+.sound-hint:focus-visible {
+    background: #ffffffdf;
+    transform: translateY(-1px);
+}
+
+.sound-hint:focus-visible {
+    outline: 2px solid #5e98c5;
+    outline-offset: 3px;
 }
 
 /* BOTONES PREMIUM */

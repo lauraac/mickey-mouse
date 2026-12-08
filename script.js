@@ -55,8 +55,10 @@ async function startWelcomeVideo() {
 
     try {
         await welcomeVideo.play();
+        updateWelcomeSoundButton();
     } catch (error) {
         welcomeVideo.muted = true;
+        updateWelcomeSoundButton();
 
         try {
             await welcomeVideo.play();
@@ -67,6 +69,36 @@ async function startWelcomeVideo() {
 }
 
 startWelcomeVideo();
+
+function updateWelcomeSoundButton() {
+    const soundButton = $("welcomeSoundButton");
+    const soundIsOn = !welcomeVideo.muted;
+
+    soundButton.setAttribute("aria-pressed", String(soundIsOn));
+    soundButton.textContent = soundIsOn
+        ? "♫ Sonido activado · toca para silenciar"
+        : "♫ Toca aquí para activar el sonido";
+}
+
+$("welcomeSoundButton").addEventListener("click", async () => {
+    if (!welcomeVideo.muted) {
+        welcomeVideo.muted = true;
+        updateWelcomeSoundButton();
+        return;
+    }
+
+    welcomeVideo.volume = CONFIG.videoVolume;
+    welcomeVideo.muted = false;
+
+    try {
+        await welcomeVideo.play();
+        updateWelcomeSoundButton();
+    } catch (error) {
+        welcomeVideo.muted = true;
+        updateWelcomeSoundButton();
+        console.info("No fue posible activar el sonido del video.");
+    }
+});
 
 /* =====================================
    IMÁGENES TEMPORALES
